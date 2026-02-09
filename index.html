@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PDF Quizlet MCQ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+    <h2>Upload your MCQ PDF</h2>
+    <input type="file" id="pdfFile" accept=".pdf"/>
+    <button id="loadPdfBtn">Load Quiz</button>
+
+    <div class="top-bar" style="display:none;" id="quizHeader">
+        <div class="score">Score: <span id="score">0</span> | Q: <span id="qno">1</span>/<span id="totalQ"></span></div>
+        <div class="timer" id="timer">00:30</div>
+    </div>
+
+    <div class="question" id="question" style="display:none;"></div>
+    <div id="options" style="display:none;"></div>
+
+    <div class="bottom-nav" style="display:none;" id="quizNav">
+        <button class="nav-btn" onclick="prevQuestion()">PREVIOUS</button>
+        <input type="number" id="jumpNumber" placeholder="Q no">
+        <button class="nav-btn primary" onclick="jumpToQ()">GO</button>
+        <button class="nav-btn primary" onclick="nextQuestion()">NEXT</button>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.111/pdf.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
